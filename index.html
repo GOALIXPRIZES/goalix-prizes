@@ -1,0 +1,129 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GOALIX PRIZES</title>
+<style>
+*{box-sizing:border-box}
+body{
+  margin:0;
+  background:#100e09;
+  color:#fff;
+  font-family:Arial,sans-serif;
+  text-align:center;
+  min-height:100vh;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  padding:20px;
+}
+.container{
+  width:100%;
+  max-width:430px;
+  border:2px solid #b9933e;
+  border-radius:22px;
+  padding:30px 20px;
+  background:linear-gradient(145deg,#211b10,#100e09);
+  box-shadow:0 0 30px #b9933e30;
+}
+.logo{
+  color:#e7bd60;
+  font-size:38px;
+  font-weight:900;
+  letter-spacing:3px;
+}
+.subtitle{
+  color:#d5b66d;
+  letter-spacing:5px;
+  font-size:15px;
+  margin-top:5px;
+}
+.line{
+  height:2px;
+  background:#b9933e;
+  margin:25px 0;
+}
+h1{font-size:27px;margin:15px 0}
+.gift{font-size:85px;margin:20px}
+.prize{
+  font-size:27px;
+  color:#f0c75e;
+  font-weight:bold;
+  margin:15px 0;
+}
+.number{
+  color:#c7b98e;
+  font-size:14px;
+  margin-top:22px;
+}
+.footer{
+  color:#b9933e;
+  margin-top:30px;
+  font-size:14px;
+}
+.hidden{display:none}
+</style>
+</head>
+<body>
+<div class="container">
+  <div class="logo">GOALIX</div>
+  <div class="subtitle">PRIZES</div>
+  <div class="line"></div>
+
+  <div id="result">
+    <div class="gift">🏆</div>
+    <h1>مرحباً بك في GOALIX</h1>
+    <p>امسح رمز البطاقة الرابحة لاكتشاف جائزتك</p>
+  </div>
+
+  <div id="winner" class="hidden">
+    <div class="gift" id="gift"></div>
+    <h1>🎉 مبروك الفوز!</h1>
+    <div class="prize" id="prize"></div>
+    <div class="number" id="number"></div>
+    <p>شكراً لمشاركتك معنا ❤️</p>
+  </div>
+
+  <div id="invalid" class="hidden">
+    <div class="gift">❌</div>
+    <h1>رمز غير معروف</h1>
+    <p>يرجى التأكد من رمز البطاقة.</p>
+  </div>
+
+  <div class="line"></div>
+  <div class="footer">GOALIX PRIZES © 2026</div>
+</div>
+
+<script>
+const prizes = {
+ "GLX-0001": ["⚽","طابة"],
+ "GLX-0002": ["⌚","ساعة"],
+ "GLX-0003": ["☂️","مطرة"],
+ "GLX-0004": ["🎧","سماعة بلوتوث"],
+ "GLX-0005": ["💡","مصباح"],
+ "GLX-0006": ["🎮","جهاز ألعاب"],
+ "GLX-0007": ["🚗","سيارة ريموت"],
+ "GLX-0008": ["🎨","لوح رسم"],
+ "GLX-0009": ["⚽","لعبة كرة قدم"],
+ "GLX-0010": ["🎯","لعبة سهم"]
+};
+
+const code = new URLSearchParams(location.search)
+ .get("code")?.trim().toUpperCase();
+
+if(code){
+ document.getElementById("result").classList.add("hidden");
+ if(prizes[code]){
+  document.getElementById("winner").classList.remove("hidden");
+  document.getElementById("gift").textContent=prizes[code][0];
+  document.getElementById("prize").textContent=prizes[code][1];
+  document.getElementById("number").textContent="رقم البطاقة: "+code;
+ }else{
+  document.getElementById("invalid").classList.remove("hidden");
+ }
+}
+</script>
+</body>
+</html>
